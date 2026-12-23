@@ -1,0 +1,94 @@
+.page {
+  background: linear-gradient(180deg, #03060d 0%, #041824 20%, #0b1a3a 62%, #1c1546 100%);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+  column-gap: clamp(28px, 4vw, 64px);
+}
+
+.role {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+
+.roleBody {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.4vw, 20px);
+  min-width: 0;
+  padding-bottom: clamp(36px, 3.8vw, 54px);
+  transition: opacity 0.25s;
+}
+
+.title {
+  font-size: clamp(20px, 1.75vw, 26px);
+}
+
+.points {
+  display: grid;
+  gap: 7px;
+  max-width: 46em;
+  margin-top: 7px;
+  padding-left: 1.1em;
+  color: var(--color-muted);
+  list-style: disc;
+}
+
+.points li {
+  padding-left: 0.2em;
+  text-wrap: pretty;
+}
+
+.points li::marker {
+  color: var(--color-line);
+}
+
+.skills {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 44px;
+}
+
+.note {
+  min-height: 3em;
+  color: var(--color-muted);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.choices button {
+  padding: 8px 14px;
+  font-size: 0.95em;
+}
+
+.choices button[aria-pressed='true'] {
+  background: var(--color-line);
+}
+
+@media (max-width: 900px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    order: -1;
+  }
+
+  .skills {
+    position: static;
+    padding-bottom: 36px;
+  }
+
+  .note {
+    min-height: 1.5em;
+  }
+}

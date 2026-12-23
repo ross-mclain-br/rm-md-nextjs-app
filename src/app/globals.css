@@ -1,0 +1,536 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-plex: var(--font-plex-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-press-start), var(--font-plex-mono), monospace;
+  --color-ink: #03060d;
+  --color-paper: #eef4fb;
+  --color-muted: #d3dcea;
+  --color-accent: #4c4ad0;
+  --color-line: #8fe6ff;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-line);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  section[id],
+  article[id] {
+    scroll-margin-top: 24px;
+  }
+}
+
+@layer components {
+  /* Page frame. The rail is the column on the left that holds the branch lines. */
+  .page {
+    --lane-gap: 40px;
+    --rail: 180px;
+    --row-top: 44px;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow: clip;
+    font-size: clamp(16px, 0.5vw + 10.6px, 18px);
+    line-height: 1.5;
+  }
+
+  .page > * {
+    flex: none;
+  }
+
+  .wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 clamp(14px, 3vw, 48px);
+  }
+
+  .page-inner {
+    --rail: 92px;
+  }
+
+  /* Type */
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .pixel {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    word-spacing: -0.32em;
+  }
+
+  .pixel-edge {
+    color: #fff;
+    text-shadow: 0.125em 0.125em 0 var(--color-accent);
+  }
+
+  .page-title {
+    font-size: clamp(18px, 1.7vw, 24px);
+    line-height: 1.4;
+  }
+
+  .section-title {
+    font-size: clamp(20px, 1.7vw, 24px);
+    line-height: 32px;
+  }
+
+  .text-button {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .text-button:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* Header */
+  .brand {
+    padding: 12px 0;
+    font-size: 16px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 26px);
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .nav a {
+    padding: 14px 0;
+    white-space: nowrap;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .nav a.nav-button {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  /* Pills for contact links, filters and skills */
+  .pill-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px 9px 12px;
+    border-radius: 8px;
+    background: rgb(143 190 230 / 0.13);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s;
+  }
+
+  .pill-link:hover {
+    background: rgb(143 190 230 / 0.27);
+  }
+
+  .pill-link svg {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .pill-link-solid {
+    background: #fff;
+    color: #0a1020;
+    font-weight: 700;
+  }
+
+  .pill-link-solid:hover {
+    background: var(--color-line);
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 999px;
+    background: rgb(143 190 230 / 0.13);
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+
+  .choice:hover {
+    background: rgb(143 190 230 / 0.27);
+  }
+
+  .choice[aria-pressed='true'] {
+    background: var(--color-paper);
+    color: #04121f;
+  }
+
+  .choice[aria-pressed='true'] .tool-icon path {
+    fill: #04121f;
+  }
+
+  .tool-icon {
+    flex: none;
+    width: 1.3em;
+    height: 1.3em;
+  }
+
+  .tool-letter {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75em;
+    height: 1.75em;
+    border: 2px solid currentColor;
+    border-radius: 5px;
+    font: 600 0.72em var(--font-mono);
+  }
+
+  /* Company logo tile */
+  .logo-tile {
+    flex: none;
+    width: 62px;
+    height: 62px;
+    padding: 9px;
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .logo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .logo-tile-full {
+    padding: 0;
+  }
+
+  /* Galaxy behind the top of the page. It scrolls away where scroll-driven animation is missing. */
+  .sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: min(100vh, 1100px);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 62%, transparent);
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sky {
+        position: fixed;
+        animation: sky-out linear both;
+        animation-timeline: scroll(root);
+        animation-range: 60px 1150px;
+      }
+
+      .page-inner .sky {
+        animation-range: 0px 700px;
+      }
+    }
+  }
+
+  /* Footer */
+  .site-footer {
+    position: relative;
+    margin-top: auto;
+    height: clamp(128px, 12vw, 172px);
+    color: #fff;
+  }
+
+  .site-footer canvas {
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 220px);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 62%);
+    mask-image: linear-gradient(transparent, #000 62%);
+  }
+
+  .site-footer .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .site-footer h2 {
+    font-size: clamp(15px, 2.25vw, 32px);
+    line-height: 1.4;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .site-footer a {
+    flex: none;
+    padding: 17px 19px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: box-shadow 0.35s;
+  }
+
+  .site-footer a:hover,
+  .site-footer a:focus-visible {
+    box-shadow:
+      0 0 0 4px rgb(255 255 255 / 0.16),
+      0 0 44px 6px var(--color-accent);
+  }
+
+  /* A branch line. The line and its arrow move as one piece inside a clip, so they never drift apart. */
+  .lane {
+    position: absolute;
+    width: 4px;
+    clip-path: inset(0 -24px -24px);
+    view-timeline: --lane block;
+    view-timeline-inset: 0 22%;
+  }
+
+  .lane-run {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  .lane-line {
+    position: absolute;
+    inset: 0;
+    background: var(--lane-color);
+    transition: background-color 0.3s;
+  }
+
+  .lane-tip {
+    position: absolute;
+    top: 100%;
+    left: -9px;
+    width: 22px;
+    height: 20px;
+    margin-top: -5px;
+    overflow: visible;
+    opacity: 0;
+    fill: var(--lane-color);
+    transition: fill 0.3s;
+  }
+
+  .lane-curve {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: var(--lane-color);
+    stroke-width: 4;
+  }
+
+  .lane-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 4px solid var(--dot-hole, #06182c);
+    border-radius: 20px;
+    background: var(--lane-color);
+    box-shadow: 0 0 0 3px var(--lane-color);
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s,
+      opacity 0.25s;
+  }
+
+  @supports (animation-timeline: view()) {
+    .lane-run {
+      animation: lane-run linear both;
+      animation-timeline: --lane;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .lane-tip {
+      animation: lane-tip linear none;
+      animation-timeline: --lane;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .lane-curve {
+      animation: fade-in linear both;
+      animation-timeline: view(block 0 22%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .land {
+      animation: land linear both;
+      animation-timeline: view(block 0 22%);
+      animation-range: entry-crossing 0% cover 12%;
+    }
+
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+
+  @media (max-width: 1240px) {
+    .page {
+      --rail: 142px;
+      --lane-gap: 32px;
+      --row-top: 36px;
+    }
+
+    .page-inner {
+      --rail: 72px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .page {
+      --lane-gap: 11px;
+      --rail: 66px;
+      --row-top: 28px;
+    }
+
+    .page-inner {
+      --rail: 46px;
+    }
+
+    .brand {
+      font-size: 12px;
+    }
+
+    .nav {
+      gap: 14px;
+      font-size: 10px;
+    }
+
+    .nav a.nav-button {
+      padding: 13px 12px;
+    }
+
+    .pill-link {
+      gap: 7px;
+      padding: 8px 10px 8px 9px;
+      font-size: 14px;
+    }
+
+    .logo-tile {
+      width: 46px;
+      height: 46px;
+      padding: 6px;
+      border-radius: 11px;
+    }
+
+    .logo-tile-full {
+      padding: 0;
+    }
+
+    .lane-tip {
+      left: -6px;
+      width: 16px;
+      height: 15px;
+    }
+
+    .site-footer .wrap {
+      gap: 14px;
+    }
+
+    .site-footer a {
+      padding: 15px 12px;
+      font-size: 10px;
+    }
+  }
+}
+
+@keyframes sky-out {
+  to {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lane-run {
+  from {
+    transform: translateY(calc(-100% - 3px));
+  }
+}
+
+@keyframes lane-tip {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

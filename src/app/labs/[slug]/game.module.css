@@ -1,0 +1,36 @@
+.page {
+  background: linear-gradient(180deg, #03060d 0%, #041824 26%, #0b1a3a 68%, #1c1546 100%);
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 1120px;
+  aspect-ratio: 16 / 9;
+  margin-top: 8px;
+  border-radius: 16px;
+  background: #02040a;
+  overflow: hidden;
+}
+
+.frame canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.status {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.status progress {
+  width: min(320px, 60vw);
+  accent-color: #ffdc5e;
+}

@@ -1,0 +1,22 @@
+.line {
+  display: flex;
+  margin-top: clamp(8px, 1vw, 14px);
+  color: #a3aebd;
+  font: 500 clamp(17px, 1.9vw, 27px) / 1.3 var(--font-plex);
+}
+
+.text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cursor {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
