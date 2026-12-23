@@ -51,8 +51,11 @@ export const projects: Project[] = [
     imageAlt: 'Mull’s Review tab with keep and discard buttons',
     when: 'v0.4.0, December 2026',
     summary: 'Review local git branches the way GitHub’s Files changed tab works.',
-    // Swap the note for a link labeled "Download for Apple Silicon" once the .dmg has a public home.
-    note: 'Download coming soon',
+    // The release page rather than the .dmg, because it explains how to get past macOS's first-launch block.
+    link: {
+      label: 'Download for Apple Silicon',
+      href: 'https://github.com/ross-mclain-br/rm-md-nextjs-app/releases/tag/mull-v0.4.0'
+    },
     tools: ['Tauri', 'Rust', 'React', 'TypeScript', 'Vite'],
     caseStudy: [
       {
