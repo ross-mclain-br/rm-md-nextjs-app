@@ -1,0 +1,200 @@
+.page {
+  background: linear-gradient(180deg, #03060d 0%, #041824 14%, #0b1a3a 42%, #1c1546 74%, #33123f 100%);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters button {
+  padding: 9px 15px 9px 12px;
+  font-size: 0.95em;
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  min-height: 1.5em;
+  color: #c4cfde;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+
+.sectionBody {
+  min-width: 0;
+  padding-bottom: clamp(44px, 5vw, 72px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.app,
+.web {
+  grid-column: span 3;
+}
+
+.game {
+  grid-column: span 2;
+}
+
+.picture {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .picture img {
+  transform: scale(1.035);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 30px);
+}
+
+.title {
+  font-size: clamp(23px, 2.5vw, 36px);
+}
+
+.details {
+  color: rgb(255 255 255 / 0.82);
+  font-size: 0.94em;
+}
+
+.link {
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0a1020;
+  font-weight: 700;
+}
+
+.link:hover {
+  background: var(--color-line);
+}
+
+.caseStudy:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+/* App cards put the text first, and the screenshot runs off the corner. */
+.app .text {
+  order: -1;
+  gap: 12px;
+  padding: clamp(20px, 2.6vw, 36px) clamp(18px, 2.6vw, 36px) 22px;
+}
+
+.app .picture {
+  margin: auto 0 0 clamp(18px, 2.6vw, 36px);
+  border-radius: 12px 0 0 0;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.4);
+}
+
+.icon {
+  width: clamp(44px, 4.4vw, 62px);
+  height: auto;
+  border-radius: 22%;
+}
+
+.appTitle {
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1;
+}
+
+.appSummary {
+  font-size: 1.12em;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.wide {
+  grid-column: span 6;
+}
+
+@media (min-width: 901px) {
+  .wide {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .wide .text {
+    justify-content: center;
+  }
+
+  .wide .picture {
+    position: relative;
+    aspect-ratio: auto;
+    min-height: clamp(300px, 29vw, 420px);
+  }
+
+  .wide .picture img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .app.wide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .app.wide .picture {
+    margin: clamp(20px, 2.6vw, 36px) 0 0;
+    min-height: clamp(320px, 33vw, 470px);
+  }
+}
+
+@media (max-width: 900px) {
+  .app,
+  .web,
+  .game,
+  .wide {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 760px) {
+  /* The filters become one row that scrolls sideways, from edge to edge. */
+  .filters {
+    flex-wrap: nowrap;
+    margin: 0 -14px;
+    padding: 4px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filters button {
+    flex: none;
+  }
+}
