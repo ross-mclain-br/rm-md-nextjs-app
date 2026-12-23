@@ -38,7 +38,7 @@ export const needs: Need[] = [
     color: '#6ba5ff',
     panelColor: '#1a62d6',
     line: 'Fast desktop apps built with Tauri, Rust and React.',
-    examples: [{ project: 'mull' }]
+    examples: [{ project: 'mull' }, { project: 'hail' }]
   },
   {
     id: 'ios',

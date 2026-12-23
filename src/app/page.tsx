@@ -103,9 +103,10 @@ const EntryBody = ({ entry }: { entry: TimelineEntry }) =>
 const TimelineItem = ({ entry, row }: { entry: TimelineEntry; row: TimelineRow }) => {
   const { column, color } = lanes[entry.lane];
   const large = entry.lane !== 'jobs' && entry.large;
+  const entryColor = (entry.lane !== 'jobs' && entry.color) || color;
 
   return (
-    <article className={styles.entry} style={{ '--entry-color': color } as CSSProperties}>
+    <article className={styles.entry} style={{ '--entry-color': entryColor } as CSSProperties}>
       <Rail>
         {row.spans.map(span => (
           <LaneLine
@@ -127,7 +128,7 @@ const TimelineItem = ({ entry, row }: { entry: TimelineEntry; row: TimelineRow }
             style={{ top: 0, height: 'calc(var(--row-top) + 11px)' }}
           />
         ) : null}
-        <LaneDot color={color} column={column} className="land" style={{ top: 'calc(var(--row-top) + 1px)' }} />
+        <LaneDot color={entryColor} column={column} className="land" style={{ top: 'calc(var(--row-top) + 1px)' }} />
       </Rail>
       <div className={`rise ${styles.entryBody} ${row.forks ? styles.entryForks : large ? styles.entryLarge : ''}`}>
         <EntryBody entry={entry} />

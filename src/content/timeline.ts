@@ -27,6 +27,8 @@ export interface ProjectEntry extends BaseEntry {
   lane: Exclude<Lane, 'jobs'>;
   /** A slug from projects.ts, which holds the title, picture and link. */
   project: string;
+  /** Used for the dot, date and button instead of the lane's color. */
+  color?: string;
   /** Gives the picture more room than the text. */
   large?: boolean;
   /** This line of work has ended, so it joins the main line here. */
@@ -45,6 +47,16 @@ export const timeline: TimelineEntry[] = [
     when: 'December 2026, v0.4.0',
     about:
       'Mull is a fast Mac app for reviewing local git branches the way GitHub’s Files changed tab works. Mark a file viewed and it only comes back when it changes. Keep or discard an agent’s edits one at a time, then comment, approve and merge without leaving the app.'
+  },
+  {
+    id: 'hail',
+    lane: 'apps',
+    project: 'hail',
+    color: '#25d695',
+    large: true,
+    when: 'December 2026, v0.1.0',
+    about:
+      'Hail calls your phone menu, listens to what it says and presses the keys, then tells you exactly which step broke. It maps every prompt it hears and shows which options you haven’t tested yet. Speech to text runs on your Mac.'
   },
   {
     id: 'freetyme',

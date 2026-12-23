@@ -1,5 +1,7 @@
 import type { StaticImageData } from 'next/image';
 import freetyme from '@/images/freetyme.jpg';
+import hailIcon from '@/images/hail-icon.png';
+import hailMap from '@/images/hail-map.jpg';
 import king from '@/images/king.jpg';
 import mullIcon from '@/images/mull-icon.png';
 import mullReview from '@/images/mull-review.jpg';
@@ -59,6 +61,30 @@ export const projects: Project[] = [
       },
       { heading: 'Pull requests', body: 'Comment, approve and merge without leaving the app.' },
       { heading: 'How it’s built', body: 'A Tauri app with a Rust core and a React interface.' }
+    ]
+  },
+  {
+    slug: 'hail',
+    kind: 'app',
+    title: 'Hail',
+    color: '#0c7a55',
+    icon: hailIcon,
+    image: hailMap,
+    imageAlt: 'Hail’s map of a phone menu',
+    when: 'v0.1.0, December 2026',
+    summary: 'Calls your phone menu, presses the keys and tells you exactly which step broke.',
+    note: 'Download coming soon',
+    tools: ['Tauri', 'Rust', 'React', 'TypeScript', 'Vite'],
+    caseStudy: [
+      {
+        heading: 'What it does',
+        body: 'Tests a phone menu with real calls, simulated calls or a recording, and maps every prompt it hears.'
+      },
+      { heading: 'Coverage', body: 'Shows which menu options you haven’t tested yet.' },
+      {
+        heading: 'How it’s built',
+        body: 'A Tauri app in Rust and React. Speech to text runs on your Mac with whisper.cpp.'
+      }
     ]
   },
   {
